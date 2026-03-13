@@ -1,0 +1,467 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 63;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		051A399E7F45467280733921 /* LegalDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D14471A856C5F447EE76293 /* LegalDocument.swift */; };
+		1018883F97BE60D6AE6DA75D /* HapticService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 131166DFB1F9BFF1C4F84856 /* HapticService.swift */; };
+		1A0CBE6B77AD1AD3609D54EB /* Color+Luminance.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF4013563E2185AEA5907595 /* Color+Luminance.swift */; };
+		25B8E2CB8C8A7CD00EF94F96 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 269C23E3337F3EE2FB433EEB /* ContentView.swift */; };
+		25E6967DEF576144456A41EE /* ShareService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 14CF2AA1B45F9791C24A0883 /* ShareService.swift */; };
+		286E09FA80B8E871BD26AFB1 /* ReadablePair.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82635D8FC971C5112F3F6F7F /* ReadablePair.swift */; };
+		2BFAB677256B41EA5B5342E7 /* LegalDocumentSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3ACD846E714235FC350302B /* LegalDocumentSheetView.swift */; };
+		39C3531E2529F8E807F7CE25 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 177EB66AA3417203CAE19523 /* Color+Hex.swift */; };
+		3FEE4B2F3C99FB3632F58A08 /* ColorChipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FBF7A97F13FB97721350644 /* ColorChipView.swift */; };
+		4A3855A3E78DF4B2D4D2E6F9 /* PaletteStudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE9B16577199BFFA345CE3E6 /* PaletteStudioView.swift */; };
+		4DBF7DE4F2065B90AF55FB47 /* TermsOfUse.md in Resources */ = {isa = PBXBuildFile; fileRef = 4DD407DA3696BB98C781B16F /* TermsOfUse.md */; };
+		5318AC4AC7E8A54AF75766B6 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F5CC8D9A6BE35BAC61963FE /* EmptyStateView.swift */; };
+		61C69A8784800EA5F51F9C6C /* PaletteColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B6785C00145269C81D00BEC /* PaletteColor.swift */; };
+		6887863D1313EED34CF9114C /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7357E955625098BE88C6A36A /* Constants.swift */; };
+		91A62FA42DF43B5AE687BB61 /* PhotoCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66889AA80048D1893DD9012B /* PhotoCardView.swift */; };
+		97320CA35182132F4F41E33A /* CopyToastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 857763995B03181E49EDDC16 /* CopyToastView.swift */; };
+		AD9FFE49CC1059FF8B2EE3FB /* UIImage+Downsample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D76DD4EB6BCA019A31E169 /* UIImage+Downsample.swift */; };
+		D24F04E8C588ECE42BDA1B30 /* ColorDetailSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D8C125C4D3295CC06F05B3 /* ColorDetailSheetView.swift */; };
+		E238D8F8E423CFC3D637E73D /* PrivacyPolicy.md in Resources */ = {isa = PBXBuildFile; fileRef = 9C5680955BE8D84936A4573D /* PrivacyPolicy.md */; };
+		E51C30CC025B78CE29456C80 /* ContrastService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61977710EBD55F5E9213D8B2 /* ContrastService.swift */; };
+		ECC8F3EF10E73C07DAD9770D /* ReadablePairCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FBC85326C4684C2F5317B03 /* ReadablePairCardView.swift */; };
+		F00A6A5011567C1022A1DC48 /* PaletteViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E46328C87ABC9A9114B0689 /* PaletteViewModel.swift */; };
+		F1B0FE31F749F546527F4F02 /* HueGrabApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99313A5C9549EF8744867D23 /* HueGrabApp.swift */; };
+		FD644FECF2AA9078DF6E3B3C /* ColorExtractionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19E4705917A47D9D9DEB91A4 /* ColorExtractionService.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		0FBC85326C4684C2F5317B03 /* ReadablePairCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadablePairCardView.swift; sourceTree = "<group>"; };
+		131166DFB1F9BFF1C4F84856 /* HapticService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticService.swift; sourceTree = "<group>"; };
+		14CF2AA1B45F9791C24A0883 /* ShareService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareService.swift; sourceTree = "<group>"; };
+		177EB66AA3417203CAE19523 /* Color+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Hex.swift"; sourceTree = "<group>"; };
+		19E4705917A47D9D9DEB91A4 /* ColorExtractionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtractionService.swift; sourceTree = "<group>"; };
+		1D14471A856C5F447EE76293 /* LegalDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegalDocument.swift; sourceTree = "<group>"; };
+		1E46328C87ABC9A9114B0689 /* PaletteViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteViewModel.swift; sourceTree = "<group>"; };
+		269C23E3337F3EE2FB433EEB /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		2B6785C00145269C81D00BEC /* PaletteColor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteColor.swift; sourceTree = "<group>"; };
+		2F5CC8D9A6BE35BAC61963FE /* EmptyStateView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmptyStateView.swift; sourceTree = "<group>"; };
+		43D8C125C4D3295CC06F05B3 /* ColorDetailSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorDetailSheetView.swift; sourceTree = "<group>"; };
+		4DD407DA3696BB98C781B16F /* TermsOfUse.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = TermsOfUse.md; sourceTree = "<group>"; };
+		61977710EBD55F5E9213D8B2 /* ContrastService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContrastService.swift; sourceTree = "<group>"; };
+		66889AA80048D1893DD9012B /* PhotoCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCardView.swift; sourceTree = "<group>"; };
+		6FBF7A97F13FB97721350644 /* ColorChipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorChipView.swift; sourceTree = "<group>"; };
+		7357E955625098BE88C6A36A /* Constants.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constants.swift; sourceTree = "<group>"; };
+		82635D8FC971C5112F3F6F7F /* ReadablePair.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadablePair.swift; sourceTree = "<group>"; };
+		84D76DD4EB6BCA019A31E169 /* UIImage+Downsample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Downsample.swift"; sourceTree = "<group>"; };
+		857763995B03181E49EDDC16 /* CopyToastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyToastView.swift; sourceTree = "<group>"; };
+		99313A5C9549EF8744867D23 /* HueGrabApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HueGrabApp.swift; sourceTree = "<group>"; };
+		9C5680955BE8D84936A4573D /* PrivacyPolicy.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = PrivacyPolicy.md; sourceTree = "<group>"; };
+		BE9B16577199BFFA345CE3E6 /* PaletteStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteStudioView.swift; sourceTree = "<group>"; };
+		E3ACD846E714235FC350302B /* LegalDocumentSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegalDocumentSheetView.swift; sourceTree = "<group>"; };
+		FF3857ED503487551E90D5A6 /* HueGrab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = HueGrab.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FF4013563E2185AEA5907595 /* Color+Luminance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Luminance.swift"; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		042DAB1DBADE01B94114825A /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				1D14471A856C5F447EE76293 /* LegalDocument.swift */,
+				2B6785C00145269C81D00BEC /* PaletteColor.swift */,
+				82635D8FC971C5112F3F6F7F /* ReadablePair.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		23A26F19670D1EC0D2AF9575 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FF3857ED503487551E90D5A6 /* HueGrab.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		2CE76E33BE14B401D92B50EA /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				1E46328C87ABC9A9114B0689 /* PaletteViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		579177C255500C0147044278 /* Legal */ = {
+			isa = PBXGroup;
+			children = (
+				9C5680955BE8D84936A4573D /* PrivacyPolicy.md */,
+				4DD407DA3696BB98C781B16F /* TermsOfUse.md */,
+			);
+			path = Legal;
+			sourceTree = "<group>";
+		};
+		75831CD30D8D151393F73D6E /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				177EB66AA3417203CAE19523 /* Color+Hex.swift */,
+				FF4013563E2185AEA5907595 /* Color+Luminance.swift */,
+				7357E955625098BE88C6A36A /* Constants.swift */,
+				84D76DD4EB6BCA019A31E169 /* UIImage+Downsample.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		7FE3913EEC2D16D91AE86C56 = {
+			isa = PBXGroup;
+			children = (
+				C3F3085D1067ED0DD41EB9E7 /* HueGrab */,
+				23A26F19670D1EC0D2AF9575 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A85749C1610AF3EB90C88507 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				579177C255500C0147044278 /* Legal */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		C3F3085D1067ED0DD41EB9E7 /* HueGrab */ = {
+			isa = PBXGroup;
+			children = (
+				269C23E3337F3EE2FB433EEB /* ContentView.swift */,
+				99313A5C9549EF8744867D23 /* HueGrabApp.swift */,
+				042DAB1DBADE01B94114825A /* Models */,
+				A85749C1610AF3EB90C88507 /* Resources */,
+				CB68F5A01860AA93B685A401 /* Services */,
+				75831CD30D8D151393F73D6E /* Utilities */,
+				2CE76E33BE14B401D92B50EA /* ViewModels */,
+				E8EB16AB1F77AE2DDF4A1788 /* Views */,
+			);
+			path = HueGrab;
+			sourceTree = "<group>";
+		};
+		CB68F5A01860AA93B685A401 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				19E4705917A47D9D9DEB91A4 /* ColorExtractionService.swift */,
+				61977710EBD55F5E9213D8B2 /* ContrastService.swift */,
+				131166DFB1F9BFF1C4F84856 /* HapticService.swift */,
+				14CF2AA1B45F9791C24A0883 /* ShareService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		E8EB16AB1F77AE2DDF4A1788 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				6FBF7A97F13FB97721350644 /* ColorChipView.swift */,
+				43D8C125C4D3295CC06F05B3 /* ColorDetailSheetView.swift */,
+				857763995B03181E49EDDC16 /* CopyToastView.swift */,
+				2F5CC8D9A6BE35BAC61963FE /* EmptyStateView.swift */,
+				E3ACD846E714235FC350302B /* LegalDocumentSheetView.swift */,
+				BE9B16577199BFFA345CE3E6 /* PaletteStudioView.swift */,
+				66889AA80048D1893DD9012B /* PhotoCardView.swift */,
+				0FBC85326C4684C2F5317B03 /* ReadablePairCardView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		67B48E040B05F858E23AF4D2 /* HueGrab */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 15826F76C82411440A03BC97 /* Build configuration list for PBXNativeTarget "HueGrab" */;
+			buildPhases = (
+				4682F8AF1763B44C5F14868B /* Sources */,
+				472240D9E69A7D299E1D51CD /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = HueGrab;
+			packageProductDependencies = (
+			);
+			productName = HueGrab;
+			productReference = FF3857ED503487551E90D5A6 /* HueGrab.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9D4C70ED46D2526B95A22B20 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+					67B48E040B05F858E23AF4D2 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = BFB401FB112D9BA14617E369 /* Build configuration list for PBXProject "HueGrab" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 7FE3913EEC2D16D91AE86C56;
+			minimizedProjectReferenceProxies = 1;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				67B48E040B05F858E23AF4D2 /* HueGrab */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		472240D9E69A7D299E1D51CD /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E238D8F8E423CFC3D637E73D /* PrivacyPolicy.md in Resources */,
+				4DBF7DE4F2065B90AF55FB47 /* TermsOfUse.md in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		4682F8AF1763B44C5F14868B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				39C3531E2529F8E807F7CE25 /* Color+Hex.swift in Sources */,
+				1A0CBE6B77AD1AD3609D54EB /* Color+Luminance.swift in Sources */,
+				3FEE4B2F3C99FB3632F58A08 /* ColorChipView.swift in Sources */,
+				D24F04E8C588ECE42BDA1B30 /* ColorDetailSheetView.swift in Sources */,
+				FD644FECF2AA9078DF6E3B3C /* ColorExtractionService.swift in Sources */,
+				6887863D1313EED34CF9114C /* Constants.swift in Sources */,
+				25B8E2CB8C8A7CD00EF94F96 /* ContentView.swift in Sources */,
+				E51C30CC025B78CE29456C80 /* ContrastService.swift in Sources */,
+				97320CA35182132F4F41E33A /* CopyToastView.swift in Sources */,
+				5318AC4AC7E8A54AF75766B6 /* EmptyStateView.swift in Sources */,
+				1018883F97BE60D6AE6DA75D /* HapticService.swift in Sources */,
+				F1B0FE31F749F546527F4F02 /* HueGrabApp.swift in Sources */,
+				051A399E7F45467280733921 /* LegalDocument.swift in Sources */,
+				2BFAB677256B41EA5B5342E7 /* LegalDocumentSheetView.swift in Sources */,
+				61C69A8784800EA5F51F9C6C /* PaletteColor.swift in Sources */,
+				4A3855A3E78DF4B2D4D2E6F9 /* PaletteStudioView.swift in Sources */,
+				F00A6A5011567C1022A1DC48 /* PaletteViewModel.swift in Sources */,
+				91A62FA42DF43B5AE687BB61 /* PhotoCardView.swift in Sources */,
+				286E09FA80B8E871BD26AFB1 /* ReadablePair.swift in Sources */,
+				ECC8F3EF10E73C07DAD9770D /* ReadablePairCardView.swift in Sources */,
+				25E6967DEF576144456A41EE /* ShareService.swift in Sources */,
+				AD9FFE49CC1059FF8B2EE3FB /* UIImage+Downsample.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		694F06BFC028EDC8D45999A0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		B27CD25940124AF2D49A0026 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		BC91FD07BF415ABBC27887EE /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = VR3668U55A;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Hue Grab";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lauhithnatarajan.HueGrab;
+				PRODUCT_NAME = HueGrab;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		F372A35998AF8168A16D753D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = VR3668U55A;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Hue Grab";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.graphics-design";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.lauhithnatarajan.HueGrab;
+				PRODUCT_NAME = HueGrab;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		15826F76C82411440A03BC97 /* Build configuration list for PBXNativeTarget "HueGrab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BC91FD07BF415ABBC27887EE /* Debug */,
+				F372A35998AF8168A16D753D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		BFB401FB112D9BA14617E369 /* Build configuration list for PBXProject "HueGrab" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				694F06BFC028EDC8D45999A0 /* Debug */,
+				B27CD25940124AF2D49A0026 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9D4C70ED46D2526B95A22B20 /* Project object */;
+}

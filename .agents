@@ -1,0 +1,68 @@
+# Codex Parallel Agent Contract — Hue Grab
+Use parallel sub-agents. Keep outputs strict and merge cleanly.
+
+## Global Rules (all agents)
+1. Do not rename app: **Hue Grab**.
+2. Do not violate hard constraints from `HUE_GRAB_SPEC.md`.
+3. No backend/auth/database/cloud/ads/subscriptions.
+4. Keep code compile-safe and production-clean.
+5. Prefer deletion over complexity.
+6. If uncertain, choose smallest shippable implementation.
+
+## Agent 1 — Product/UX
+Deliver:
+- Final 1–2 screen wireframe mapping to actual SwiftUI views
+- Spacing/type/motion tokens
+- Empty/loading/error states copy
+
+## Agent 2 — Architecture
+Deliver:
+- File tree + ownership map
+- ViewModel/state flow
+- Service boundaries
+- Naming consistency rules
+
+## Agent 3 — Color/Algorithm
+Deliver:
+- Dominant color extraction (exactly 5)
+- Color de-dup logic
+- HEX/RGB conversion helpers
+- Contrast ratio + pass/fail logic
+## Agent 4 — UI Components
+Deliver:
+- Reusable SwiftUI views (PhotoCard, ColorChip, ReadablePairCard, Toast)
+- Accessibility labels
+- Dark/light-safe rendering
+
+## Agent 5 — Motion/Polish
+Deliver:
+- Staggered reveal for chips
+- Subtle transitions for sections
+- Haptic touchpoints
+- Visual consistency pass
+
+## Agent 6 — QA/Ship
+Deliver:
+- Build sanity pass
+- Crash/edge-case checks
+- Performance sanity (downsampling, non-blocking)
+- Cut-list if scope slips
+
+## Agent 7 — Docs
+Deliver:
+- README with architecture + run steps + roadmap
+- App Store-safe privacy statement (on-device processing only)
+
+## Merge Protocol
+- Merge in this order: 2 → 3 → 4 → 5 → 1 → 6 → 7
+- Resolve conflicts by preserving simpler implementation
+- If two approaches compete, keep the one with fewer moving parts
+## Anti-Hallucination Guardrails
+Before final output, verify:
+- [ ] App name is Hue Grab everywhere
+- [ ] Exactly 1–2 screens
+- [ ] No forbidden features introduced
+- [ ] File tree matches implementation
+- [ ] Every referenced type/file exists
+- [ ] Project can compile without missing symbols
+- [ ] README matches shipped features only

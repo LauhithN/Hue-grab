@@ -16,22 +16,22 @@ enum AppConstants {
     }
 
     enum CornerRadius {
-        static let hero: CGFloat = 24
-        static let card: CGFloat = 20
+        static let hero: CGFloat = AppTheme.Radius.hero
+        static let card: CGFloat = AppTheme.Radius.card
     }
 
     enum Spacing {
-        static let xSmall: CGFloat = 8
-        static let small: CGFloat = 12
-        static let medium: CGFloat = 16
-        static let large: CGFloat = 24
-        static let xLarge: CGFloat = 32
-        static let xxLarge: CGFloat = 36
+        static let xSmall: CGFloat = AppTheme.Spacing.xSmall
+        static let small: CGFloat = AppTheme.Spacing.small
+        static let medium: CGFloat = AppTheme.Spacing.medium
+        static let large: CGFloat = AppTheme.Spacing.large
+        static let xLarge: CGFloat = AppTheme.Spacing.xLarge
+        static let xxLarge: CGFloat = AppTheme.Spacing.xxLarge
     }
 
     enum Shadow {
-        static let radius: CGFloat = 18
-        static let y: CGFloat = 12
+        static let radius: CGFloat = AppTheme.Shadow.radius
+        static let y: CGFloat = AppTheme.Shadow.y
     }
 
     enum Animation {
@@ -43,10 +43,10 @@ enum AppConstants {
     }
 
     enum Colors {
-        static let primaryText = Color(red: 0.11, green: 0.14, blue: 0.2)
-        static let secondaryText = Color(red: 0.38, green: 0.42, blue: 0.49)
-        static let cardBackground = Color.white.opacity(0.72)
-        static let success = Color(red: 0.13, green: 0.6, blue: 0.3)
-        static let failure = Color(red: 0.73, green: 0.26, blue: 0.25)
+        static let primaryText = AppTheme.Colors.ink
+        static let secondaryText = AppTheme.Colors.inkMuted
+        static let cardBackground = AppTheme.Colors.surface
+        static let success = AppTheme.Colors.success
+        static let failure = AppTheme.Colors.failure
     }
 }

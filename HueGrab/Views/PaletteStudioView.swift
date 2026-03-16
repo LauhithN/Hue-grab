@@ -5,6 +5,20 @@ struct PaletteStudioView: View {
     @StateObject private var viewModel = PaletteViewModel()
     @State private var activeLegalDocument: LegalDocument?
 
+    private var paletteMood: PaletteMood {
+        PaletteMood(colors: viewModel.paletteColors)
+    }
+
+    private var heroPhotoTitle: String {
+        viewModel.previewImage == nil ? "Choose a photo" : "Try another photo"
+    }
+
+    private var heroPhotoSubtitle: String {
+        viewModel.previewImage == nil
+        ? "Fast local extraction. No upload, no account, no clutter."
+        : "Swap the source image and compare moods without leaving the screen."
+    }
+
     var body: some View {
         NavigationStack {
             ZStack(alignment: .bottom) {
@@ -12,28 +26,33 @@ struct PaletteStudioView: View {
                     .ignoresSafeArea()
 
                 ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: AppConstants.Spacing.xxLarge) {
-                        header
-                        photoCard
-                        paletteSection
-                        readablePairsSection
-                        footerActions
-                        legalSection
-                        privacyNote
+                    VStack(alignment: .leading, spacing: AppTheme.Spacing.xLarge) {
+                        heroSection
+
+                        if viewModel.hasPalette {
+                            resultShowcaseSection
+                            paletteSection
+                            readablePairsSection
+                            actionSection
+                        }
+
+                        trustSection
                     }
-                    .padding(.horizontal, AppConstants.Spacing.large)
-                    .padding(.top, AppConstants.Spacing.large)
+                    .padding(.horizontal, AppTheme.Spacing.large)
+                    .padding(.top, AppTheme.Spacing.medium)
                     .padding(.bottom, 132)
                 }
 
                 if let toast = viewModel.toast {
-                    CopyToastView(message: toast.message)
-                        .padding(.bottom, AppConstants.Spacing.xLarge)
+                    CopyToastView(message: toast.message, systemImage: toast.systemImage)
+                        .padding(.bottom, AppTheme.Spacing.xLarge)
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
             }
-            .navigationTitle("Hue Grab")
-            .navigationBarTitleDisplayMode(.large)
+            .toolbar(.hidden, for: .navigationBar)
+            .onChange(of: viewModel.photoPickerItem) { _, newValue in
+                viewModel.loadPhoto(from: newValue)
+            }
             .sheet(item: $viewModel.selectedDetailColor) { color in
                 if let pair = viewModel.readablePair(for: color) {
                     ColorDetailSheetView(
@@ -53,248 +72,471 @@ struct PaletteStudioView: View {
             }
         }
     }
+}
 
-    private var header: some View {
-        VStack(alignment: .leading, spacing: AppConstants.Spacing.small) {
-            Text("Fastest bridge from photo mood to usable color decisions.")
-                .font(.system(.title2, design: .rounded).weight(.bold))
-                .foregroundStyle(AppConstants.Colors.primaryText)
+private extension PaletteStudioView {
+    var heroSection: some View {
+        VStack(alignment: .leading, spacing: AppTheme.Spacing.large) {
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: AppTheme.Spacing.small) {
+                    brandPill
+                    StudioBadge(
+                        title: "On-device only",
+                        systemImage: "lock.shield.fill",
+                        tint: AppTheme.Colors.accentBlue
+                    )
+                }
 
-            Text("Pick a photo and Hue Grab pulls five polished swatches plus contrast-safe text pairs instantly.")
-                .font(.system(.body, design: .rounded).weight(.medium))
-                .foregroundStyle(AppConstants.Colors.secondaryText)
-        }
-    }
+                VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
+                    brandPill
+                    StudioBadge(
+                        title: "On-device only",
+                        systemImage: "lock.shield.fill",
+                        tint: AppTheme.Colors.accentBlue
+                    )
+                }
+            }
 
-    private var photoCard: some View {
-        VStack(alignment: .leading, spacing: AppConstants.Spacing.medium) {
+            VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
+                Text("Photo mood,\nturned into usable color.")
+                    .font(.system(size: 42, weight: .bold, design: .rounded))
+                    .fontWidth(.compressed)
+                    .foregroundStyle(AppTheme.Colors.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Text("Pick one image and Hue Grab delivers polished swatches, contrast-safe text pairs, and a share-worthy palette snapshot in seconds.")
+                    .font(.system(.body, design: .rounded).weight(.medium))
+                    .foregroundStyle(AppTheme.Colors.inkMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: AppTheme.Spacing.xSmall) {
+                    heroMetrics
+                }
+
+                VStack(alignment: .leading, spacing: AppTheme.Spacing.xSmall) {
+                    heroMetrics
+                }
+            }
+
+            PhotosPicker(selection: $viewModel.photoPickerItem, matching: .images) {
+                StudioActionTileLabel(
+                    title: heroPhotoTitle,
+                    subtitle: heroPhotoSubtitle,
+                    systemImage: "photo.stack.fill",
+                    emphasis: .primary,
+                    isEnabled: true
+                )
+            }
+            .buttonStyle(StudioPressableButtonStyle())
+
             PhotoCardView(
                 image: viewModel.previewImage,
+                palette: viewModel.paletteColors,
                 isLoading: viewModel.isLoading,
                 errorMessage: viewModel.errorMessage,
-                paletteCount: viewModel.paletteColors.count
+                moodTitle: paletteMood.title,
+                moodSubtitle: paletteMood.subtitle
             )
             .animation(.easeInOut(duration: AppConstants.Animation.imageCrossfade), value: viewModel.previewImage != nil)
-
-            Text("All image analysis stays local on this iPhone. Nothing is uploaded.")
-                .font(.system(.footnote, design: .rounded).weight(.medium))
-                .foregroundStyle(AppConstants.Colors.secondaryText)
         }
     }
 
     @ViewBuilder
-    private var paletteSection: some View {
-        if !viewModel.paletteColors.isEmpty {
-            VStack(alignment: .leading, spacing: AppConstants.Spacing.medium) {
-                sectionHeader(
-                    title: "Extracted Colors",
-                    subtitle: "Tap to copy. Open details for RGB values and preview text."
-                )
+    var heroMetrics: some View {
+        StudioMetricPill(title: "5 curated swatches", systemImage: "swatchpalette.fill")
+        StudioMetricPill(title: "Readable text pairs", systemImage: "textformat.alt")
+        StudioMetricPill(title: "Private by default", systemImage: "hand.raised.fill")
+    }
 
-                LazyVGrid(
-                    columns: [GridItem(.adaptive(minimum: 150), spacing: AppConstants.Spacing.medium)],
-                    spacing: AppConstants.Spacing.medium
-                ) {
-                    ForEach(Array(viewModel.paletteColors.enumerated()), id: \.element.id) { index, color in
-                        ColorChipView(
-                            color: color,
-                            isCopied: viewModel.lastCopiedHex == color.hex,
-                            index: index,
-                            animationSeed: viewModel.animationSeed,
-                            onCopy: { viewModel.copyHex(for: color) },
-                            onDetails: { viewModel.presentDetail(for: color) }
+    var resultShowcaseSection: some View {
+        StudioCard {
+            VStack(alignment: .leading, spacing: AppTheme.Spacing.medium) {
+                HStack(alignment: .top) {
+                    VStack(alignment: .leading, spacing: AppTheme.Spacing.xSmall) {
+                        StudioBadge(
+                            title: paletteMood.title,
+                            systemImage: "sparkles",
+                            tint: AppTheme.Colors.accentCoral
                         )
+
+                        Text("A polished palette, ready to use.")
+                            .font(.system(.title3, design: .rounded).weight(.bold))
+                            .foregroundStyle(AppTheme.Colors.ink)
+
+                        Text("Tap a swatch to copy HEX, open details for RGB and text previews, then share the full set when it feels right.")
+                            .font(.system(.subheadline, design: .rounded).weight(.medium))
+                            .foregroundStyle(AppTheme.Colors.inkMuted)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
+
+                    Spacer(minLength: AppTheme.Spacing.medium)
+
+                    StudioBadge(
+                        title: "Screenshot-worthy",
+                        systemImage: "square.on.square",
+                        tint: AppTheme.Colors.accentGold
+                    )
+                }
+
+                PaletteRibbonView(colors: viewModel.paletteColors, height: 96)
+
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: AppTheme.Spacing.xSmall) {
+                        resultMetrics
+                    }
+
+                    VStack(alignment: .leading, spacing: AppTheme.Spacing.xSmall) {
+                        resultMetrics
                     }
                 }
+
+                Text("Try another photo to compare moods, or remix this order before you share it.")
+                    .font(.system(.footnote, design: .rounded).weight(.semibold))
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
         }
     }
 
     @ViewBuilder
-    private var readablePairsSection: some View {
-        if !viewModel.readablePairs.isEmpty {
-            VStack(alignment: .leading, spacing: AppConstants.Spacing.medium) {
-                sectionHeader(
-                    title: "Readable Pairs",
-                    subtitle: "Each background color gets the best black or white text recommendation."
+    var resultMetrics: some View {
+        StudioMetricPill(title: "Local result", systemImage: "bolt.fill")
+        StudioMetricPill(title: "Tap to copy", systemImage: "doc.on.doc.fill")
+        StudioMetricPill(title: "Share snapshot", systemImage: "square.and.arrow.up.fill")
+    }
+
+    var paletteSection: some View {
+        StudioCard {
+            StudioSectionHeader(
+                eyebrow: "Palette",
+                title: "Swatches with more useful context",
+                subtitle: "Each chip shows the extracted tone, RGB, and the best high-contrast text direction at a glance."
+            )
+
+            LazyVGrid(
+                columns: [GridItem(.adaptive(minimum: 160), spacing: AppTheme.Spacing.small)],
+                spacing: AppTheme.Spacing.small
+            ) {
+                ForEach(Array(viewModel.paletteColors.enumerated()), id: \.element.id) { index, color in
+                    ColorChipView(
+                        color: color,
+                        recommendedPair: viewModel.readablePair(for: color),
+                        isCopied: viewModel.lastCopiedHex == color.hex,
+                        index: index,
+                        animationSeed: viewModel.animationSeed,
+                        onCopy: { viewModel.copyHex(for: color) },
+                        onDetails: { viewModel.presentDetail(for: color) }
+                    )
+                }
+            }
+        }
+    }
+
+    var readablePairsSection: some View {
+        StudioCard {
+            StudioSectionHeader(
+                eyebrow: "Readability",
+                title: "Contrast-safe pair guidance",
+                subtitle: "The app picks the stronger black or white text option for each swatch so you can move faster with safer defaults."
+            )
+
+            VStack(spacing: AppTheme.Spacing.small) {
+                ForEach(Array(viewModel.readablePairs.enumerated()), id: \.element.id) { index, pair in
+                    ReadablePairCardView(
+                        pair: pair,
+                        index: index,
+                        animationSeed: viewModel.animationSeed
+                    )
+                }
+            }
+        }
+    }
+
+    var actionSection: some View {
+        StudioCard {
+            StudioSectionHeader(
+                eyebrow: "Actions",
+                title: "Keep exploring without losing momentum",
+                subtitle: "Replace the source photo, remix the order for a different read, or export a clean snapshot."
+            )
+
+            PhotosPicker(selection: $viewModel.photoPickerItem, matching: .images) {
+                StudioActionTileLabel(
+                    title: "Try another photo",
+                    subtitle: "Drop in a new image and instantly compare the next mood.",
+                    systemImage: "photo.on.rectangle.angled",
+                    emphasis: .primary,
+                    isEnabled: true
+                )
+            }
+            .buttonStyle(StudioPressableButtonStyle())
+
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: AppTheme.Spacing.small) {
+                    remixButton
+                    shareButton
+                }
+
+                VStack(spacing: AppTheme.Spacing.small) {
+                    remixButton
+                    shareButton
+                }
+            }
+        }
+    }
+
+    var remixButton: some View {
+        Button {
+            viewModel.shufflePalette()
+        } label: {
+            StudioActionTileLabel(
+                title: "Remix order",
+                subtitle: "A light reshuffle for browsing and screenshot framing.",
+                systemImage: "shuffle",
+                emphasis: .secondary,
+                isEnabled: viewModel.hasPalette
+            )
+        }
+        .buttonStyle(StudioPressableButtonStyle())
+        .disabled(!viewModel.hasPalette)
+    }
+
+    var shareButton: some View {
+        Button {
+            let snapshot = ShareService.makeSnapshot(
+                image: viewModel.previewImage,
+                palette: viewModel.paletteColors,
+                readablePairs: viewModel.readablePairs,
+                moodTitle: paletteMood.title
+            )
+            viewModel.presentShareSheet(with: snapshot)
+        } label: {
+            StudioActionTileLabel(
+                title: "Share snapshot",
+                subtitle: "Export the photo, swatches, and readable pairs in one premium layout.",
+                systemImage: "square.and.arrow.up",
+                emphasis: .secondary,
+                isEnabled: viewModel.hasPalette
+            )
+        }
+        .buttonStyle(StudioPressableButtonStyle())
+        .disabled(!viewModel.hasPalette)
+    }
+
+    var trustSection: some View {
+        StudioCard {
+            VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
+                StudioBadge(
+                    title: "Privacy-first",
+                    systemImage: "lock.shield.fill",
+                    tint: AppTheme.Colors.accentBlue
                 )
 
-                VStack(spacing: AppConstants.Spacing.medium) {
-                    ForEach(Array(viewModel.readablePairs.enumerated()), id: \.element.id) { index, pair in
-                        ReadablePairCardView(
-                            pair: pair,
-                            index: index,
-                            animationSeed: viewModel.animationSeed
-                        )
-                    }
+                Text("Private by default, not as an afterthought.")
+                    .font(.system(.title3, design: .rounded).weight(.bold))
+                    .foregroundStyle(AppTheme.Colors.ink)
+
+                Text("Hue Grab keeps the experience fast and trustworthy: local photo analysis, no account layer, and sharing only when you explicitly choose it.")
+                    .font(.system(.subheadline, design: .rounded).weight(.medium))
+                    .foregroundStyle(AppTheme.Colors.inkMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            VStack(spacing: AppTheme.Spacing.medium) {
+                StudioTrustBullet(
+                    title: "Everything stays on this iPhone",
+                    subtitle: "Photos are analyzed locally for palette extraction and contrast checks.",
+                    systemImage: "iphone.gen3"
+                )
+
+                StudioTrustBullet(
+                    title: "No uploads, no account, no analytics wall",
+                    subtitle: "The core flow stays immediate and uncluttered from first launch to share.",
+                    systemImage: "bolt.shield.fill"
+                )
+
+                StudioTrustBullet(
+                    title: "Legal docs stay accessible",
+                    subtitle: "Privacy policy and terms remain close by without hijacking the interface.",
+                    systemImage: "doc.text.fill"
+                )
+            }
+
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: AppTheme.Spacing.small) {
+                    legalButton(for: .privacyPolicy)
+                    legalButton(for: .termsOfUse)
+                }
+
+                VStack(spacing: AppTheme.Spacing.small) {
+                    legalButton(for: .privacyPolicy)
+                    legalButton(for: .termsOfUse)
                 }
             }
         }
     }
 
-    private var footerActions: some View {
-        let photoActionTitle = viewModel.previewImage == nil ? "New Photo" : "Replace"
-
-        return VStack(alignment: .leading, spacing: AppConstants.Spacing.medium) {
-            sectionHeader(
-                title: "Actions",
-                subtitle: "Swap the source image, remix the order, or share a snapshot."
+    func legalButton(for document: LegalDocument) -> some View {
+        Button {
+            activeLegalDocument = document
+        } label: {
+            TrustLinkLabel(
+                title: document.buttonTitle,
+                systemImage: document.buttonSystemImage
             )
+        }
+        .buttonStyle(StudioPressableButtonStyle())
+    }
 
-            HStack(spacing: AppConstants.Spacing.medium) {
-                PhotosPicker(selection: $viewModel.photoPickerItem, matching: .images) {
-                    FooterActionLabel(
-                        title: photoActionTitle,
-                        systemImage: "photo.on.rectangle.angled"
-                    )
-                }
-                .buttonStyle(.plain)
-                .onChange(of: viewModel.photoPickerItem) { _, newValue in
-                    viewModel.loadPhoto(from: newValue)
-                }
+    var brandPill: some View {
+        HStack(spacing: 10) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(AppTheme.Gradients.heroButton)
+                    .frame(width: 34, height: 34)
 
-                Button {
-                    viewModel.shufflePalette()
-                } label: {
-                    FooterActionLabel(title: "Shuffle", systemImage: "shuffle")
-                }
-                .buttonStyle(.plain)
-                .disabled(!viewModel.hasPalette)
-                .opacity(viewModel.hasPalette ? 1 : 0.45)
+                Image(systemName: "swatchpalette.fill")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(Color.white)
+            }
 
-                Button {
-                    let snapshot = ShareService.makeSnapshot(
-                        image: viewModel.previewImage,
-                        palette: viewModel.paletteColors,
-                        readablePairs: viewModel.readablePairs
-                    )
-                    viewModel.presentShareSheet(with: snapshot)
-                } label: {
-                    FooterActionLabel(title: "Share", systemImage: "square.and.arrow.up")
-                }
-                .buttonStyle(.plain)
-                .disabled(!viewModel.hasPalette)
-                .opacity(viewModel.hasPalette ? 1 : 0.45)
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Hue Grab")
+                    .font(.system(.subheadline, design: .rounded).weight(.bold))
+                    .foregroundStyle(AppTheme.Colors.ink)
+
+                Text("Fast local palettes")
+                    .font(.system(size: 11, weight: .semibold, design: .rounded))
+                    .foregroundStyle(AppTheme.Colors.inkSoft)
             }
         }
-    }
-
-    private var legalSection: some View {
-        VStack(alignment: .leading, spacing: AppConstants.Spacing.medium) {
-            sectionHeader(
-                title: "Legal",
-                subtitle: "Review the app privacy policy and usage terms in one tap."
-            )
-
-            HStack(spacing: AppConstants.Spacing.medium) {
-                ForEach([LegalDocument.privacyPolicy, .termsOfUse]) { document in
-                    Button {
-                        activeLegalDocument = document
-                    } label: {
-                        FooterActionLabel(
-                            title: document.buttonTitle,
-                            systemImage: document.buttonSystemImage
-                        )
-                    }
-                    .buttonStyle(.plain)
-                }
-            }
-        }
-    }
-
-    private var privacyNote: some View {
-        VStack(alignment: .leading, spacing: AppConstants.Spacing.small) {
-            Text("Built for fast, privacy-minded palette extraction.")
-                .font(.system(.footnote, design: .rounded).weight(.semibold))
-                .foregroundStyle(AppConstants.Colors.primaryText)
-
-            Text("Select a photo, extract colors locally on-device, then copy or share only when you choose.")
-                .font(.system(.footnote, design: .rounded))
-                .foregroundStyle(AppConstants.Colors.secondaryText)
-        }
-        .padding(.bottom, AppConstants.Spacing.large)
-    }
-
-    private func sectionHeader(title: String, subtitle: String) -> some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text(title)
-                .font(.system(.headline, design: .rounded).weight(.semibold))
-                .foregroundStyle(AppConstants.Colors.primaryText)
-
-            Text(subtitle)
-                .font(.system(.subheadline, design: .rounded).weight(.medium))
-                .foregroundStyle(AppConstants.Colors.secondaryText)
-        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(
+            Capsule(style: .continuous)
+                .fill(Color.white.opacity(0.72))
+        )
+        .overlay(
+            Capsule(style: .continuous)
+                .strokeBorder(Color.white.opacity(0.88))
+        )
     }
 }
 
-private struct FooterActionLabel: View {
+private struct TrustLinkLabel: View {
     let title: String
     let systemImage: String
 
     var body: some View {
-        VStack(spacing: 10) {
+        HStack(spacing: 10) {
             Image(systemName: systemImage)
-                .font(.system(size: 18, weight: .semibold))
-                .frame(width: 42, height: 42)
-                .background(Color.white.opacity(0.16), in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-
+                .font(.system(size: 15, weight: .bold))
             Text(title)
-                .font(.system(.footnote, design: .rounded).weight(.semibold))
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
+                .font(.system(.subheadline, design: .rounded).weight(.semibold))
+            Spacer(minLength: AppTheme.Spacing.small)
+            Image(systemName: "arrow.up.right")
+                .font(.system(size: 12, weight: .bold))
         }
-        .foregroundStyle(AppConstants.Colors.primaryText)
+        .foregroundStyle(AppTheme.Colors.ink)
+        .padding(.horizontal, AppTheme.Spacing.medium)
+        .padding(.vertical, AppTheme.Spacing.small)
         .frame(maxWidth: .infinity)
-        .padding(.vertical, AppConstants.Spacing.medium)
-        .background(AppConstants.Colors.cardBackground, in: RoundedRectangle(cornerRadius: 20, style: .continuous))
-        .overlay(
-            RoundedRectangle(cornerRadius: 20, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.2))
+        .background(
+            RoundedRectangle(cornerRadius: AppTheme.Radius.medium, style: .continuous)
+                .fill(Color.white.opacity(0.62))
         )
-        .shadow(
-            color: Color.black.opacity(0.06),
-            radius: AppConstants.Shadow.radius,
-            x: 0,
-            y: AppConstants.Shadow.y
+        .overlay(
+            RoundedRectangle(cornerRadius: AppTheme.Radius.medium, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.86))
         )
     }
 }
 
 private struct StudioBackground: View {
     let colors: [PaletteColor]
+    @State private var isAnimated = false
 
     private var leadingColor: Color {
-        colors.first?.color.opacity(0.18) ?? Color(red: 0.32, green: 0.63, blue: 0.96).opacity(0.16)
+        colors.first?.color.opacity(0.3) ?? AppTheme.Colors.accentBlue.opacity(0.26)
     }
 
     private var trailingColor: Color {
-        colors.dropFirst().first?.color.opacity(0.16) ?? Color(red: 0.97, green: 0.71, blue: 0.41).opacity(0.14)
+        colors.dropFirst().first?.color.opacity(0.28) ?? AppTheme.Colors.accentCoral.opacity(0.24)
+    }
+
+    private var accentColor: Color {
+        colors.dropFirst(2).first?.color.opacity(0.22) ?? AppTheme.Colors.accentMint.opacity(0.2)
     }
 
     var body: some View {
         ZStack {
-            LinearGradient(
-                colors: [
-                    Color(red: 0.97, green: 0.98, blue: 1.0),
-                    Color(red: 0.94, green: 0.95, blue: 0.98),
-                    Color.white
-                ],
-                startPoint: .topLeading,
-                endPoint: .bottomTrailing
-            )
+            AppTheme.Gradients.heroGlow
 
             Circle()
                 .fill(leadingColor)
-                .frame(width: 320, height: 320)
-                .offset(x: -110, y: -180)
-                .blur(radius: 36)
+                .frame(width: 360, height: 360)
+                .blur(radius: 34)
+                .offset(x: isAnimated ? -130 : -90, y: isAnimated ? -230 : -180)
 
             Circle()
                 .fill(trailingColor)
-                .frame(width: 260, height: 260)
-                .offset(x: 120, y: -60)
-                .blur(radius: 28)
+                .frame(width: 280, height: 280)
+                .blur(radius: 30)
+                .offset(x: isAnimated ? 150 : 110, y: isAnimated ? -40 : -80)
+
+            Circle()
+                .fill(accentColor)
+                .frame(width: 240, height: 240)
+                .blur(radius: 32)
+                .offset(x: isAnimated ? 10 : 36, y: isAnimated ? 240 : 210)
+
+            Rectangle()
+                .fill(Color.white.opacity(0.4))
+                .blur(radius: 100)
+                .offset(y: 360)
+        }
+        .onAppear {
+            withAnimation(AppTheme.Motion.orbDrift) {
+                isAnimated = true
+            }
+        }
+    }
+}
+
+private struct PaletteMood {
+    let title: String
+    let subtitle: String
+
+    init(colors: [PaletteColor]) {
+        guard !colors.isEmpty else {
+            title = "Ready for a fresh photo"
+            subtitle = "Choose an image to preview a local, polished palette before you share anything."
+            return
+        }
+
+        let averageSaturation = colors.map(\.saturation).reduce(0, +) / Double(colors.count)
+        let averageLuminance = colors.map(\.luminance).reduce(0, +) / Double(colors.count)
+
+        switch (averageSaturation, averageLuminance) {
+        case (let saturation, let luminance) where saturation > 0.52 && luminance > 0.62:
+            title = "Sunlit pop"
+            subtitle = "Bright, vivid tones with strong screenshot energy."
+        case (let saturation, let luminance) where saturation > 0.48 && luminance < 0.42:
+            title = "Moody vivid"
+            subtitle = "Deep color with enough punch to anchor titles, accents, and artwork."
+        case (let saturation, _) where saturation < 0.18:
+            title = "Soft neutrals"
+            subtitle = "A quieter palette suited to product surfaces, interiors, and subtle branding."
+        case (_, let luminance) where luminance < 0.34:
+            title = "Low-light depth"
+            subtitle = "Darker values with higher payoff for contrast-driven interfaces."
+        case (let saturation, _) where saturation > 0.46:
+            title = "Vivid balance"
+            subtitle = "Colorful without feeling chaotic, useful for accents and highlights."
+        default:
+            title = "Balanced tones"
+            subtitle = "A flexible mix of color and restraint for practical palette decisions."
         }
     }
 }

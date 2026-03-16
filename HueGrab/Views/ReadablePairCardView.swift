@@ -7,77 +7,109 @@ struct ReadablePairCardView: View {
 
     @State private var isVisible = false
 
+    private var badgeColor: Color {
+        pair.passesWCAG ? AppTheme.Colors.success : AppTheme.Colors.failure
+    }
+
+    private var guidanceText: String {
+        pair.passesWCAG
+        ? "Safe for normal-size UI text and most content labels."
+        : "Use for larger text or decorative moments, not small body copy."
+    }
+
     var body: some View {
-        HStack(spacing: AppConstants.Spacing.medium) {
-            RoundedRectangle(cornerRadius: 18, style: .continuous)
+        HStack(alignment: .top, spacing: AppTheme.Spacing.medium) {
+            RoundedRectangle(cornerRadius: AppTheme.Radius.medium, style: .continuous)
                 .fill(pair.background.color)
-                .frame(width: 112, height: 112)
+                .frame(width: 118, height: 136)
                 .overlay {
-                    VStack(alignment: .leading, spacing: 6) {
+                    VStack(alignment: .leading, spacing: 8) {
                         Text("Aa")
                             .font(.system(size: 34, weight: .heavy, design: .rounded))
-                        Text("Readable")
+                        Text("Headline")
                             .font(.system(.caption, design: .rounded).weight(.bold))
+                        Text("Body")
+                            .font(.system(size: 11, weight: .semibold, design: .rounded))
                     }
                     .foregroundStyle(pair.foreground.color)
                 }
 
-            VStack(alignment: .leading, spacing: 10) {
-                HStack {
-                    Text(pair.badgeText)
+            VStack(alignment: .leading, spacing: AppTheme.Spacing.small) {
+                HStack(alignment: .top) {
+                    Text(pair.passesWCAG ? "PASS" : "CAUTION")
                         .font(.system(size: 12, weight: .bold, design: .rounded))
-                        .foregroundStyle(pair.passesWCAG ? AppConstants.Colors.success : AppConstants.Colors.failure)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 6)
-                        .background(
-                            (pair.passesWCAG ? AppConstants.Colors.success : AppConstants.Colors.failure)
-                                .opacity(0.12),
-                            in: Capsule()
-                        )
+                        .foregroundStyle(badgeColor)
+                        .padding(.horizontal, 12)
+                        .padding(.vertical, 8)
+                        .background(badgeColor.opacity(0.12), in: Capsule(style: .continuous))
 
                     Spacer()
 
                     Text(pair.contrastDisplayValue)
-                        .font(.system(.subheadline, design: .rounded).weight(.bold))
-                        .foregroundStyle(AppConstants.Colors.primaryText)
+                        .font(.system(.headline, design: .rounded).weight(.bold))
+                        .foregroundStyle(AppTheme.Colors.ink)
                 }
 
-                Text("Text \(pair.foreground.hex)")
-                    .font(.system(.headline, design: .rounded).weight(.semibold))
-                    .foregroundStyle(AppConstants.Colors.primaryText)
+                Text("Text \(pair.foreground.hex) on \(pair.background.hex)")
+                    .font(.system(.headline, design: .rounded).weight(.bold))
+                    .foregroundStyle(AppTheme.Colors.ink)
+                    .fixedSize(horizontal: false, vertical: true)
 
-                Text("on \(pair.background.hex)")
-                    .font(.system(.subheadline, design: .rounded).weight(.medium))
-                    .foregroundStyle(AppConstants.Colors.secondaryText)
+                Text(guidanceText)
+                    .font(.system(.footnote, design: .rounded).weight(.medium))
+                    .foregroundStyle(AppTheme.Colors.inkMuted)
+                    .fixedSize(horizontal: false, vertical: true)
 
-                Spacer()
+                ViewThatFits(in: .horizontal) {
+                    HStack(spacing: AppTheme.Spacing.xSmall) {
+                        detailPill("Text \(pair.foreground.hex)")
+                        detailPill(pair.passesWCAG ? "Body-safe" : "Large text")
+                    }
 
-                Text(pair.passesWCAG ? "Safe for normal-size UI text." : "Best available option, but contrast falls short.")
-                    .font(.system(.caption, design: .rounded).weight(.medium))
-                    .foregroundStyle(AppConstants.Colors.secondaryText)
+                    VStack(alignment: .leading, spacing: AppTheme.Spacing.xSmall) {
+                        detailPill("Text \(pair.foreground.hex)")
+                        detailPill(pair.passesWCAG ? "Body-safe" : "Large text")
+                    }
+                }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         }
-        .padding(14)
-        .background(AppConstants.Colors.cardBackground, in: RoundedRectangle(cornerRadius: 24, style: .continuous))
+        .padding(AppTheme.Spacing.medium)
+        .background(
+            RoundedRectangle(cornerRadius: AppTheme.Radius.card, style: .continuous)
+                .fill(AppTheme.Gradients.cardSurface)
+        )
         .overlay(
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .strokeBorder(Color.white.opacity(0.22))
+            RoundedRectangle(cornerRadius: AppTheme.Radius.card, style: .continuous)
+                .strokeBorder(Color.white.opacity(0.76))
         )
         .shadow(
-            color: Color.black.opacity(0.06),
-            radius: AppConstants.Shadow.radius,
+            color: Color.black.opacity(0.07),
+            radius: AppTheme.Shadow.lightRadius,
             x: 0,
-            y: AppConstants.Shadow.y
+            y: AppTheme.Shadow.lightY
         )
         .opacity(isVisible ? 1 : 0)
         .offset(y: isVisible ? 0 : 12)
         .task(id: animationSeed) {
             isVisible = false
-            withAnimation(.easeInOut(duration: 0.32).delay(Double(index) * 0.05)) {
+            withAnimation(.easeInOut(duration: 0.3).delay(Double(index) * 0.05)) {
                 isVisible = true
             }
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(
+            "Readable pair. Text \(pair.foreground.hex) on \(pair.background.hex). Contrast \(pair.contrastDisplayValue). \(pair.passesWCAG ? "Passes" : "Does not pass") normal text guidance."
+        )
+    }
+
+    private func detailPill(_ title: String) -> some View {
+        Text(title)
+            .font(.system(size: 11, weight: .bold, design: .rounded))
+            .foregroundStyle(AppTheme.Colors.ink)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 7)
+            .background(Color.white.opacity(0.74), in: Capsule(style: .continuous))
     }
 }
 

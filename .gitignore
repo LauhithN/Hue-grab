@@ -1,4 +1,5 @@
 build/
+.derived-device/
 .DS_Store
 *.xcuserstate
 xcuserdata/

@@ -8,6 +8,7 @@ final class PaletteViewModel: ObservableObject {
     struct ToastState: Identifiable, Equatable {
         let id = UUID()
         let message: String
+        let systemImage: String
     }
 
     struct SharePayload: Identifiable {
@@ -53,13 +54,14 @@ final class PaletteViewModel: ObservableObject {
     func shufflePalette() {
         guard paletteColors.count > 1 else { return }
 
-        withAnimation(.spring(response: 0.42, dampingFraction: 0.84)) {
+        withAnimation(AppTheme.Motion.cardSpring) {
             paletteColors.shuffle()
             readablePairs = contrastService.makeReadablePairs(from: paletteColors)
             animationSeed += 1
         }
 
         HapticService.shared.selection()
+        showToast(message: "Palette remixed", systemImage: "shuffle")
     }
 
     func presentDetail(for color: PaletteColor) {
@@ -74,19 +76,19 @@ final class PaletteViewModel: ObservableObject {
         UIPasteboard.general.string = color.hex
         lastCopiedHex = color.hex
         HapticService.shared.copyImpact()
-        showToast(message: "Copied \(color.hex)")
+        showToast(message: "Copied \(color.hex)", systemImage: "checkmark.circle.fill")
     }
 
     func copyRGB(for color: PaletteColor) {
         let value = color.rgbDisplayValue
         UIPasteboard.general.string = value
         HapticService.shared.copyImpact()
-        showToast(message: "Copied RGB \(value)")
+        showToast(message: "Copied RGB \(value)", systemImage: "checkmark.circle.fill")
     }
 
     func presentShareSheet(with image: UIImage?) {
         guard let image else {
-            showToast(message: "Pick a photo first")
+            showToast(message: "Pick a photo first", systemImage: "photo")
             return
         }
 
@@ -125,7 +127,7 @@ final class PaletteViewModel: ObservableObject {
                 self.previewImage = previewImage
             }
 
-            withAnimation(.spring(response: 0.46, dampingFraction: 0.86)) {
+            withAnimation(AppTheme.Motion.cardSpring) {
                 paletteColors = extractedPalette
                 self.readablePairs = readablePairs
                 animationSeed += 1
@@ -133,6 +135,7 @@ final class PaletteViewModel: ObservableObject {
 
             isLoading = false
             HapticService.shared.success()
+            showToast(message: "Palette ready", systemImage: "sparkles")
         } catch {
             guard !Task.isCancelled else { return }
             isLoading = false
@@ -141,19 +144,19 @@ final class PaletteViewModel: ObservableObject {
         }
     }
 
-    private func showToast(message: String) {
+    private func showToast(message: String, systemImage: String) {
         toastTask?.cancel()
 
-        withAnimation(.easeInOut(duration: 0.22)) {
-            toast = ToastState(message: message)
+        withAnimation(AppTheme.Motion.fade) {
+            toast = ToastState(message: message, systemImage: systemImage)
         }
 
         toastTask = Task { [weak self] in
-            try? await Task.sleep(for: .milliseconds(1200))
+            try? await Task.sleep(for: .milliseconds(1350))
             guard !Task.isCancelled else { return }
 
             await MainActor.run {
-                withAnimation(.easeInOut(duration: 0.22)) {
+                withAnimation(AppTheme.Motion.fade) {
                     self?.toast = nil
                 }
                 self?.lastCopiedHex = nil

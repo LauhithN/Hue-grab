@@ -19,12 +19,14 @@
 		4A3855A3E78DF4B2D4D2E6F9 /* PaletteStudioView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE9B16577199BFFA345CE3E6 /* PaletteStudioView.swift */; };
 		4DBF7DE4F2065B90AF55FB47 /* TermsOfUse.md in Resources */ = {isa = PBXBuildFile; fileRef = 4DD407DA3696BB98C781B16F /* TermsOfUse.md */; };
 		5318AC4AC7E8A54AF75766B6 /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F5CC8D9A6BE35BAC61963FE /* EmptyStateView.swift */; };
+		5D6C3F82AD10997EBDEEAF69 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 86A14B54562C0EC92B0E10CD /* AppTheme.swift */; };
 		61C69A8784800EA5F51F9C6C /* PaletteColor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B6785C00145269C81D00BEC /* PaletteColor.swift */; };
 		6887863D1313EED34CF9114C /* Constants.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7357E955625098BE88C6A36A /* Constants.swift */; };
 		91A62FA42DF43B5AE687BB61 /* PhotoCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 66889AA80048D1893DD9012B /* PhotoCardView.swift */; };
 		97320CA35182132F4F41E33A /* CopyToastView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 857763995B03181E49EDDC16 /* CopyToastView.swift */; };
 		AD9FFE49CC1059FF8B2EE3FB /* UIImage+Downsample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84D76DD4EB6BCA019A31E169 /* UIImage+Downsample.swift */; };
 		D24F04E8C588ECE42BDA1B30 /* ColorDetailSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43D8C125C4D3295CC06F05B3 /* ColorDetailSheetView.swift */; };
+		DFABCC9F325B4DB9C24CA072 /* StudioSurfaceComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 175BCBE6BF36A61C7E3E2A15 /* StudioSurfaceComponents.swift */; };
 		E238D8F8E423CFC3D637E73D /* PrivacyPolicy.md in Resources */ = {isa = PBXBuildFile; fileRef = 9C5680955BE8D84936A4573D /* PrivacyPolicy.md */; };
 		E51C30CC025B78CE29456C80 /* ContrastService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61977710EBD55F5E9213D8B2 /* ContrastService.swift */; };
 		ECC8F3EF10E73C07DAD9770D /* ReadablePairCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0FBC85326C4684C2F5317B03 /* ReadablePairCardView.swift */; };
@@ -37,6 +39,7 @@
 		0FBC85326C4684C2F5317B03 /* ReadablePairCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadablePairCardView.swift; sourceTree = "<group>"; };
 		131166DFB1F9BFF1C4F84856 /* HapticService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticService.swift; sourceTree = "<group>"; };
 		14CF2AA1B45F9791C24A0883 /* ShareService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareService.swift; sourceTree = "<group>"; };
+		175BCBE6BF36A61C7E3E2A15 /* StudioSurfaceComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StudioSurfaceComponents.swift; sourceTree = "<group>"; };
 		177EB66AA3417203CAE19523 /* Color+Hex.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Color+Hex.swift"; sourceTree = "<group>"; };
 		19E4705917A47D9D9DEB91A4 /* ColorExtractionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorExtractionService.swift; sourceTree = "<group>"; };
 		1D14471A856C5F447EE76293 /* LegalDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LegalDocument.swift; sourceTree = "<group>"; };
@@ -53,6 +56,7 @@
 		82635D8FC971C5112F3F6F7F /* ReadablePair.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReadablePair.swift; sourceTree = "<group>"; };
 		84D76DD4EB6BCA019A31E169 /* UIImage+Downsample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIImage+Downsample.swift"; sourceTree = "<group>"; };
 		857763995B03181E49EDDC16 /* CopyToastView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CopyToastView.swift; sourceTree = "<group>"; };
+		86A14B54562C0EC92B0E10CD /* AppTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppTheme.swift; sourceTree = "<group>"; };
 		99313A5C9549EF8744867D23 /* HueGrabApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HueGrabApp.swift; sourceTree = "<group>"; };
 		9C5680955BE8D84936A4573D /* PrivacyPolicy.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = PrivacyPolicy.md; sourceTree = "<group>"; };
 		BE9B16577199BFFA345CE3E6 /* PaletteStudioView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaletteStudioView.swift; sourceTree = "<group>"; };
@@ -100,6 +104,7 @@
 		75831CD30D8D151393F73D6E /* Utilities */ = {
 			isa = PBXGroup;
 			children = (
+				86A14B54562C0EC92B0E10CD /* AppTheme.swift */,
 				177EB66AA3417203CAE19523 /* Color+Hex.swift */,
 				FF4013563E2185AEA5907595 /* Color+Luminance.swift */,
 				7357E955625098BE88C6A36A /* Constants.swift */,
@@ -161,6 +166,7 @@
 				BE9B16577199BFFA345CE3E6 /* PaletteStudioView.swift */,
 				66889AA80048D1893DD9012B /* PhotoCardView.swift */,
 				0FBC85326C4684C2F5317B03 /* ReadablePairCardView.swift */,
+				175BCBE6BF36A61C7E3E2A15 /* StudioSurfaceComponents.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -235,6 +241,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5D6C3F82AD10997EBDEEAF69 /* AppTheme.swift in Sources */,
 				39C3531E2529F8E807F7CE25 /* Color+Hex.swift in Sources */,
 				1A0CBE6B77AD1AD3609D54EB /* Color+Luminance.swift in Sources */,
 				3FEE4B2F3C99FB3632F58A08 /* ColorChipView.swift in Sources */,
@@ -256,6 +263,7 @@
 				286E09FA80B8E871BD26AFB1 /* ReadablePair.swift in Sources */,
 				ECC8F3EF10E73C07DAD9770D /* ReadablePairCardView.swift in Sources */,
 				25E6967DEF576144456A41EE /* ShareService.swift in Sources */,
+				DFABCC9F325B4DB9C24CA072 /* StudioSurfaceComponents.swift in Sources */,
 				AD9FFE49CC1059FF8B2EE3FB /* UIImage+Downsample.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
